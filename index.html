@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXTERNAL X - V10 INJECTOR</title>
+    <style>
+        :root { --red: #ff0000; --bg: #000; --card: #0d0d0d; }
+        body { background: var(--bg); color: #fff; font-family: 'Inter', sans-serif; margin: 0; padding: 20px; display: flex; justify-content: center; overflow-x: hidden; }
+        .container { width: 100%; max-width: 400px; border: 1px solid #1a1a1a; padding: 20px; border-radius: 15px; background: #050505; position: relative; }
+
+        /* LOADING OVERLAY */
+        #loading-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 999; justify-content: center; align-items: center; flex-direction: column;
+        }
+        .spinner { width: 50px; height: 50px; border: 5px solid #111; border-top: 5px solid var(--red); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .panel-header { text-align: center; margin-bottom: 20px; border-bottom: 1px solid #111; padding-bottom: 10px; }
+        .panel-header h1 { font-size: 18px; letter-spacing: 5px; color: var(--red); font-weight: 900; margin: 0; }
+
+        .module-card { background: var(--card); padding: 12px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #1a1a1a; }
+        .module-title { font-size: 11px; font-weight: 900; text-transform: uppercase; }
+
+        /* SWITCHES */
+        .switch { position: relative; display: inline-block; width: 34px; height: 18px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #222; transition: .4s; border-radius: 20px; }
+        .slider:before { position: absolute; content: ""; height: 12px; width: 12px; left: 3px; bottom: 3px; background-color: #555; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--red); }
+        input:checked + .slider:before { transform: translateX(16px); background-color: #fff; }
+
+        input[type="text"], input[type="number"] { width: 100%; background: #111; border: 1px solid #222; padding: 12px; border-radius: 8px; color: #fff; margin-bottom: 10px; box-sizing: border-box; font-size: 12px; }
+
+        .btn-inject { width: 100%; background: var(--red); color: #fff; padding: 16px; border: none; font-weight: 900; border-radius: 8px; cursor: pointer; text-transform: uppercase; margin-top: 10px; }
+
+        #success-msg { display: none; background: #00ff00; color: #000; padding: 10px; border-radius: 5px; font-weight: bold; text-align: center; margin-top: 15px; font-size: 12px; }
+        
+        #resultado { display: none; margin-top: 25px; border-top: 1px solid #222; padding-top: 15px; }
+        .res-line { margin-bottom: 10px; font-size: 11px; }
+        .bar-bg { height: 4px; background: #222; margin-top: 4px; }
+        .bar-fill { height: 100%; background: var(--red); width: 0%; transition: 1.5s ease-out; }
+    </style>
+</head>
+<body>
+
+<div id="loading-overlay">
+    <div class="spinner"></div>
+    <p id="loading-text" style="margin-top: 15px; font-weight: bold; color: var(--red);">BUSCANDO JOGO...</p>
+</div>
+
+<div class="container">
+    <div class="panel-header"><h1>MOD MENU V10</h1></div>
+
+    <input type="text" id="marca" placeholder="MARCA">
+    <input type="text" id="modelo" placeholder="MODELO">
+    <input type="number" id="dpi" placeholder="DPI ATUAL">
+
+    <div class="module-card">
+        <div class="module-title">Aimbot Legit</div>
+        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+    </div>
+
+    <div class="module-card">
+        <div class="module-title">Precision Head</div>
+        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+    </div>
+
+    <button class="btn-inject" onclick="injetarProcesso()">INJETAR NO JOGO 🚀</button>
+
+    <div id="success-msg">SENSI INJETADA COM SUCESSO!</div>
+
+    <div id="resultado">
+        <div id="lista"></div>
+    </div>
+</div>
+
+<script>
+    function injetarProcesso() {
+        if(!document.getElementById('marca').value) return alert("INSIRA OS DADOS!");
+
+        const overlay = document.getElementById('loading-overlay');
+        const text = document.getElementById('loading-text');
+        overlay.style.display = 'flex';
+
+        // Simulação de Injeção
+        setTimeout(() => { text.innerText = "LOCALIZANDO PACOTES..."; }, 1000);
+        setTimeout(() => { text.innerText = "BYPASS ATIVO..."; }, 2000);
+        setTimeout(() => { text.innerText = "FINALIZANDO..."; }, 3000);
+
+        setTimeout(() => {
+            overlay.style.display = 'none';
+            document.getElementById('success-msg').style.display = 'block';
+            exibirSensi();
+        }, 4000);
+    }
+
+    function exibirSensi() {
+        const resDiv = document.getElementById('resultado');
+        const lista = document.getElementById('lista');
+        resDiv.style.display = 'block';
+        lista.innerHTML = "";
+
+        const dados = [
+            {n: "GERAL", v: 98}, {n: "RED DOT", v: 96}, {n: "MIRA 2X", v: 97}, {n: "MIRA 4X", v: 100}
+        ];
+
+        dados.forEach(d => {
+            lista.innerHTML += `
+                <div class="res-line">
+                    <div style="display:flex; justify-content:space-between;"><span>${d.n}</span><span>${d.v}</span></div>
+                    <div class="bar-bg"><div class="bar-fill" style="width: ${d.v}%"></div></div>
+                </div>`;
+        });
+    }
+</script>
+</body>
+</html>
